@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Answers</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="layout">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR UNIVERSITY, AT YOUR FINGERTIPS</p>
+          <h1>Campus Answers</h1>
+          <p class="subtitle">Ask questions grounded in your university documents.</p>
+        </div>
+        <div id="status" class="status" role="status">Connecting to Ollama…</div>
+      </header>
+
+      <section class="workspace">
+        <aside class="panel library">
+          <h2>Knowledge base</h2>
+          <p class="muted">Add university handbooks, policies, and student guides.</p>
+          <form id="upload-form">
+            <label class="file-picker" for="file-input">Choose a document</label>
+            <input id="file-input" name="file" type="file" accept=".pdf,.txt,.md" required>
+            <p class="hint">PDF, TXT, or Markdown · up to 15 MB</p>
+            <button type="submit" id="upload-button">Add to knowledge base</button>
+          </form>
+          <p id="upload-message" class="feedback" aria-live="polite"></p>
+          <div class="counts">
+            <div><strong id="document-count">—</strong><span>documents</span></div>
+            <div><strong id="chunk-count">—</strong><span>searchable sections</span></div>
+          </div>
+          <p class="privacy-note">Documents and chats stay on this computer.</p>
+        </aside>
+
+        <section class="panel chat-panel" aria-label="Chat">
+          <div id="messages" class="messages" aria-live="polite">
+            <article class="message assistant">
+              <p>Hi! I can help find answers in the university documents added to this knowledge base.</p>
+            </article>
+          </div>
+          <form id="chat-form" class="composer">
+            <label class="visually-hidden" for="question">Ask a question</label>
+            <textarea id="question" name="question" rows="2" maxlength="2000"
+              placeholder="Ask about registration, deadlines, campus services…" required></textarea>
+            <button type="submit" id="send-button">Ask</button>
+          </form>
+          <p class="hint chat-hint">Answers are generated locally and include document sources. Always verify important decisions with your university.</p>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
